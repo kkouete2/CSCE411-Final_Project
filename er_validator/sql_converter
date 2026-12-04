@@ -1,0 +1,14 @@
+"""Read SQL CREATE TABLE statements into the JSON model (standard library only)."""
+import re
+
+from .model import pk, is_unique, tables_by_name
+
+"""Reading a SQL table"""
+_NAME = r"[`\"\[\]\w.]+"
+CREATE_RE = re.compile(r"CREATE\s+(?:TEMPORARY\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(%s)\s*\(" % _NAME, re.I)
+FK_RE = re.compile(r"FOREIGN\s+KEY\s*(?:[`\"\w]+\s*)?\(([^)]*)\)\s*REFERENCES\s+(%s)\s*(?:\(([^)]*)\))?" % _NAME, re.I)
+INLINE_REF_RE = re.compile(r"REFERENCES\s+(%s)\s*(?:\(([^)]*)\))?" % _NAME, re.I)
+ALTER_FK_RE = re.compile(
+    r"ALTER\s+TABLE\s+(?:ONLY\s+)?(%s)\s+ADD\s+(?:CONSTRAINT\s+\S+\s+)?FOREIGN\s+KEY\s*\(([^)]*)\)\s*"
+    r"REFERENCES\s+(%s)\s*(?:\(([^)]*)\))?" % (_NAME, _NAME), re.I)
+SKIP_PREFIXES = ("KEY", "INDEX", "FULLTEXT", "SPATIAL", "CHECK", "EXCLUDE", "PERIOD")
