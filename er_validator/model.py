@@ -1,26 +1,4 @@
-"""Helpers for the JSON schema model (the contract between both halves).
-
-Schema layout:
-{
-  "name": "university",
-  "tables": [
-    {"name": "student",
-     "columns": [{"name": "student_id", "type": "INT", "nullable": false, "unique": false}],
-     "primary_key": ["student_id"],
-     "foreign_keys": [{"columns": ["x"], "ref_table": "t", "ref_columns": ["y"]}],
-     "unique": [["a", "b"]]}            # optional composite UNIQUE constraints
-  ],
-  "declared": [                          # the designer's intent
-     {"name": "professor->course", "between": ["professor", "course"], "cardinality": "1:N"}
-  ]
-}
-
-Conventions
-- All identifiers are lowercase (the SQL converter lowercases them).
-- For "1:N", between[0] is the "one" side and between[1] the "many" side
-  (the many side should hold the foreign key).
-- For "1:1" and "M:N" the order of `between` does not matter.
-"""
+"""Helpers for the JSON schema model (the contract between both halves)."""
 import copy
 import json
 
@@ -73,7 +51,7 @@ def is_unique(table, cols):
 
 
 def is_key(table, cols):
-    """True if `cols` is exactly a PK or UNIQUE set (what a foreign key should reference)."""
+    """True if `cols` is exactly a PK or UNIQUE set."""
     return frozenset(cols) in unique_sets(table)
 
 

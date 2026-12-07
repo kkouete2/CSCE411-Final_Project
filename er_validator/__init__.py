@@ -1,0 +1,1 @@
+"""ER diagram validator: cardinality and junction-table checks. Makes it into a python package (basically just helps the code)."""
