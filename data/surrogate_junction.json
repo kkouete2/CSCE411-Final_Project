@@ -1,0 +1,42 @@
+{
+  "name": "surrogate_junction",
+  "tables": [
+    {
+      "name": "Student",
+      "columns": [
+        {"name": "student_id", "type": "INT", "nullable": false, "unique": false},
+        {"name": "name", "type": "VARCHAR(60)", "nullable": false, "unique": false}
+      ],
+      "primary_key": ["student_id"],
+      "foreign_keys": [],
+      "unique": []
+    },
+    {
+      "name": "Course",
+      "columns": [
+        {"name": "course_id", "type": "INT", "nullable": false, "unique": false},
+        {"name": "title", "type": "VARCHAR(80)", "nullable": false, "unique": false}
+      ],
+      "primary_key": ["course_id"],
+      "foreign_keys": [],
+      "unique": []
+    },
+    {
+      "name": "Enrollment",
+      "columns": [
+        {"name": "enrollment_id", "type": "INT", "nullable": false, "unique": false},
+        {"name": "student_id", "type": "INT", "nullable": false, "unique": false},
+        {"name": "course_id", "type": "INT", "nullable": false, "unique": false}
+      ],
+      "primary_key": ["enrollment_id"],
+      "foreign_keys": [
+        {"columns": ["student_id"], "ref_table": "Student", "ref_columns": ["student_id"]},
+        {"columns": ["course_id"], "ref_table": "Course", "ref_columns": ["course_id"]}
+      ],
+      "unique": [["student_id", "course_id"]]
+    }
+  ],
+  "declared": [
+    {"name": "Enrollment", "between": ["Student", "Course"], "cardinality": "M:N"}
+  ]
+}

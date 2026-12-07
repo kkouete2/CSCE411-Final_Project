@@ -116,7 +116,10 @@ def benign_junction_surrogate(schema):
         st = tables_by_name(s)[t["name"]]
         st["columns"].insert(0, {"name": idname, "type": "INT", "nullable": False, "unique": False})
         st["primary_key"] = [idname]
-        st.setdefault("unique", []).append(sorted(cols))
+        fk_pair = sorted(cols)
+        unique_lists = st.setdefault("unique", [])
+        if fk_pair not in unique_lists:
+            unique_lists.append(fk_pair)
         out.append((s, [], "give junction %s a surrogate primary key" % t["name"]))
     return out
 
@@ -131,6 +134,12 @@ def inject_junction_duplicate_pairs(schema):
         if len(cands) != 1:
             continue
         junction = cands[0]
+        if len(junction["foreign_keys"] ) != 2:
+            continue
+        if any(fk["ref_table"] == junction["name"]
+               for t in schema["tables"] if t["name"] != junction["name"]
+               for fk in t["foreign_keys"]):
+            continue
         fk_cols = set()
         for fk in junction["foreign_keys"]:
             fk_cols |= set(fk["columns"])
@@ -146,9 +155,9 @@ def inject_junction_duplicate_pairs(schema):
             if c["name"] in fk_cols:
                 c["unique"] = False
         st["primary_key"] = [idname]
-        st["unique"] = [u for u in st.get("unique", []) if set(u) != fk_cols]
+        st["unique"] = [u for u in st.get("unique", []) if not set(u).issubset(fk_cols)]
         out.append((s, [{"type": MISSING_JUNCTION, "location": rel["name"]}],
-                    "give junction %s a surrogate primary key without uniqueness on the FK pair" % junction["name"]))
+                    "give junction %s a surrogate key and no UNIQUE on the FK pair" % junction["name"]))
     return out
 
 
@@ -160,15 +169,37 @@ def benign_fk_alternate_key(schema):
             if len(fk["columns"]) != 1 or fk["ref_table"] not in tbl:
                 continue
             ref = tbl[fk["ref_table"]]
-            alternatives = [c["name"] for c in ref["columns"]
-                            if c["name"] not in pk(ref) and c.get("unique", False)]
-            if not alternatives:
+            if len(fk["ref_columns"]) != 1:
                 continue
-            s = clone(schema)
-            s_fk = tables_by_name(s)[t["name"]]["foreign_keys"][i]
-            s_fk["ref_columns"] = [alternatives[0]]
-            out.append((s, [], "point %s.%s at alternate key %s.%s" %
-                        (t["name"], fk["columns"][0], ref["name"], alternatives[0])))
+            referenced_name = fk["ref_columns"][0]
+            referenced = next((c for c in ref["columns"] if c["name"] == referenced_name), None)
+            if referenced is None:
+                continue
+
+            alternatives = set()
+            for column in ref["columns"]:
+                if (column["name"] != referenced_name
+                        and column["name"] not in pk(ref)
+                        and column.get("unique", False)
+                        and column.get("type") == referenced.get("type")):
+                    alternatives.add(column["name"])
+            for unique_columns in ref.get("unique", []):
+                if len(unique_columns) != 1:
+                    continue
+                alternative = unique_columns[0]
+                column = next((c for c in ref["columns"] if c["name"] == alternative), None)
+                if (alternative != referenced_name
+                        and alternative not in pk(ref)
+                        and column is not None
+                        and column.get("type") == referenced.get("type")):
+                    alternatives.add(alternative)
+
+            for alternative in sorted(alternatives):
+                s = clone(schema)
+                s_fk = tables_by_name(s)[t["name"]]["foreign_keys"][i]
+                s_fk["ref_columns"] = [alternative]
+                out.append((s, [], "point %s.%s at alternate key %s.%s" %
+                            (t["name"], fk["columns"][0], ref["name"], alternative)))
     return out
 
 

@@ -11,6 +11,7 @@ CREATE TABLE Publisher (
 
 CREATE TABLE Book (
   book_id INT PRIMARY KEY,
+  catalog_no INT UNIQUE,
   title VARCHAR(100) NOT NULL,
   publisher_id INT REFERENCES Publisher(publisher_id)
 );

@@ -1,0 +1,204 @@
+{
+  "overall": [
+    {
+      "mode": "strict",
+      "cases": 39,
+      "accuracy": 0.7435897435897436,
+      "exact_match": 0.6923076923076923,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.25,
+      "false_alarm_benign": 1.0
+    },
+    {
+      "mode": "lenient",
+      "cases": 39,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    }
+  ],
+  "by_injection": [
+    {
+      "injection": "none",
+      "mode": "strict",
+      "cases": 4,
+      "accuracy": 0.75,
+      "exact_match": 0.75,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.25,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "none",
+      "mode": "lenient",
+      "cases": 4,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "drop_junction",
+      "mode": "strict",
+      "cases": 4,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "drop_junction",
+      "mode": "lenient",
+      "cases": 4,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "wrong_side_fk",
+      "mode": "strict",
+      "cases": 4,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "wrong_side_fk",
+      "mode": "lenient",
+      "cases": 4,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "bad_fk_target",
+      "mode": "strict",
+      "cases": 14,
+      "accuracy": 1.0,
+      "exact_match": 0.8571428571428571,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "bad_fk_target",
+      "mode": "lenient",
+      "cases": 14,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "junction_duplicate_pairs",
+      "mode": "strict",
+      "cases": 3,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "junction_duplicate_pairs",
+      "mode": "lenient",
+      "cases": 3,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "junction_surrogate_key",
+      "mode": "strict",
+      "cases": 3,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 1.0
+    },
+    {
+      "injection": "junction_surrogate_key",
+      "mode": "lenient",
+      "cases": 3,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "fk_alternate_key",
+      "mode": "strict",
+      "cases": 2,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 1.0
+    },
+    {
+      "injection": "fk_alternate_key",
+      "mode": "lenient",
+      "cases": 2,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "needless_unique",
+      "mode": "strict",
+      "cases": 4,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 1.0
+    },
+    {
+      "injection": "needless_unique",
+      "mode": "lenient",
+      "cases": 4,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 0.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "drop_unique",
+      "mode": "strict",
+      "cases": 1,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    },
+    {
+      "injection": "drop_unique",
+      "mode": "lenient",
+      "cases": 1,
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "recall_error": 1.0,
+      "false_alarm_clean": 0.0,
+      "false_alarm_benign": 0.0
+    }
+  ]
+}
